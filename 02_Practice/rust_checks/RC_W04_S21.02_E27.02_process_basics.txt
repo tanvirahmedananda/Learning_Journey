@@ -1,0 +1,1109 @@
+**[This is how I will write comments]**
+[Saved words] //This will be used to save words so it does not reach more then the limit for you
+
+
+
+
+
+
+🧪 RUST CHECK — FOUNDATION STAGE (Advanced Round)
+25 Missions — Large Scale
+🟢 PHASE 1 — Infrastructure Setup (Structure + Depth)
+✅ MISSION 1 — Multi-Level Project Structure (took 7mins)
+                                                                                                                                                                                  
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ printf "objective 1 Multi-Level Project Structure"
+objective 1 Multi-Level Project Structure                                                                                                                                                                                  
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ mkdir rust_lab{,data{raw,proceses,archive},scripts,logs,reports,temp}    
+mkdir: cannot create directory ‘rust_lab’: File exists
+                                                                                                                                                                                  
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ rm rust_lab{,data{raw,proceses,archive},scripts,logs,reports,temp}   
+rm: cannot remove 'rust_lab': Is a directory
+rm: cannot remove 'rust_labdataraw': Is a directory
+[Saved words]
+rm: cannot remove 'rust_labtemp': Is a directory
+                                                                                                                                                                                  
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ rm -rf rust_lab{,data{raw,proceses,archive},scripts,logs,reports,temp}
+                                                                                                                                                                                  
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ mkdir rust_lab{,/data{/raw,/proceses,/archive},/scripts,/logs,/reports,/temp}
+mkdir: cannot create directory ‘rust_lab/data/raw’: No such file or directory
+mkdir: cannot create directory ‘rust_lab/data/proceses’: No such file or directory
+mkdir: cannot create directory ‘rust_lab/data/archive’: No such file or directory
+                                                                                                                                                                                  
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ tree rust_lab/                                                               
+rust_lab/
+├── logs
+├── reports
+├── scripts
+└── temp
+
+5 directories, 0 files
+                                                                                                                                                                                  
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ rm -rf rust_lab                                                              
+                                                                                                                                                            
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ mkdir rust_lab{,/data{,/raw,/proceses,/archive},/scripts,/logs,/reports,/temp}
+                                                                                                                                                            
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ tree rust_lab/                                                                
+rust_lab/
+├── data
+│   ├── archive
+│   ├── proceses
+│   └── raw
+├── logs
+├── reports
+├── scripts
+└── temp
+
+9 directories, 0 files
+                                                                                                                                                            
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ ls -R rust_lab                                                                
+rust_lab:
+data  logs  reports  scripts  temp
+
+rust_lab/data:
+archive  proceses  raw
+
+rust_lab/data/archive:
+
+rust_lab/data/proceses:
+
+rust_lab/data/raw:
+
+rust_lab/logs:
+
+rust_lab/reports:
+
+rust_lab/scripts:
+
+rust_lab/temp:
+                                                                                                                                                            
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ 
+
+✅ MISSION 2 — Mass File Generation (took 8mins total(includes the time I tested just using wc))
+
+                                                                                                                                                            
+\                                                                                                                                                            
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ printf "objective Mass File Generation"           
+objective Mass File Generation                                                                                                                                                            
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ touch rust_lab/data/raw/{testfile{{1,2,3,4,5,6,7,8,9,10}{.txt,log},{11,12,13,14,15,16,17,18,19,20}.txt},.hidden{1,2,3,4,5},mIx.txt,Mix.txt,miX.txt}
+                                                                                                                                                            
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ ls rust_lab/data/raw 
+miX.txt        testfile10.txt  testfile14.txt  testfile18.txt  testfile20.txt  testfile3.txt  testfile5.txt  testfile7.txt  testfile9.txt
+mIx.txt        testfile11.txt  testfile15.txt  testfile19.txt  testfile2log    testfile4log   testfile6log   testfile8log
+Mix.txt        testfile12.txt  testfile16.txt  testfile1log    testfile2.txt   testfile4.txt  testfile6.txt  testfile8.txt
+testfile10log  testfile13.txt  testfile17.txt  testfile1.txt   testfile3log    testfile5log   testfile7log   testfile9log
+                                                                                                                                                            
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ ls rust_lab/data/raw -a                                                                                                                            
+.         .hidden3  mIx.txt         testfile11.txt  testfile15.txt  testfile19.txt  testfile2log   testfile4log   testfile6log   testfile8log
+..        .hidden4  Mix.txt         testfile12.txt  testfile16.txt  testfile1log    testfile2.txt  testfile4.txt  testfile6.txt  testfile8.txt
+.hidden1  .hidden5  testfile10log   testfile13.txt  testfile17.txt  testfile1.txt   testfile3log   testfile5log   testfile7log   testfile9log
+.hidden2  miX.txt   testfile10.txt  testfile14.txt  testfile18.txt  testfile20.txt  testfile3.txt  testfile5.txt  testfile7.txt  testfile9.txt
+**[After completing the task and checking with wc alone I kept facing problem]**                                                                                                                                                            
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ wc rust_lab/data/raw  
+      0       0       0 rust_lab/data/raw
+wc: rust_lab/data/raw: Is a directory
+                                                                                                                                                            
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ wc rust_lab/data/raw -l
+0 rust_lab/data/raw
+wc: rust_lab/data/raw: Is a directory
+                                                                                                                                                            
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ wc rust_lab/data/raw/ -l
+0 rust_lab/data/raw/
+wc: rust_lab/data/raw/: Is a directory
+                                                                                                                                                            
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ cd rust_lab/data/raw 
+                                                                                                                                                            
+┌──(tanvir㉿kali)-[~/Desktop/rust_lab/data/raw]
+└─$ wc -l                   
+^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[A^[[A^[[A^[[A^[[A^[[A^C
+                                                                                                                                                            
+┌──(tanvir㉿kali)-[~/Desktop/rust_lab/data/raw]
+└─$ wc   
+^[[A^[[B^[[B^[[B^[[B^[[A^[[A^[[A^[[A^C
+                                                                                                                                                            
+┌──(tanvir㉿kali)-[~/Desktop/rust_lab/data/raw]
+└─$ 
+                                                                                                                                                            
+┌──(tanvir㉿kali)-[~/Desktop/rust_lab/data/raw]
+└─$ cd -                
+~/Desktop
+                                                                                                                                                            
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ ls rust_lab/data/raw -a|wc -l
+40
+                                                                                                                                                            
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ ls rust_lab/data/raw -a|wc -a 
+wc: invalid option -- 'a'
+Try 'wc --help' for more information.
+                                                                                                                                                            
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ ls rust_lab/data/raw -a|wc   
+     40      40     496
+
+
+
+✅ MISSION 3 — Controlled Content Injection (took 7:30mins)
+
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ printf "objective Controlled Content Injection"
+objective Controlled Content Injection                                                                                                                                                            
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ tree rust_lab/data/raw                                                                                                                             
+rust_lab/data/raw
+├── miX.txt
+[Saved words]
+└── testfile9.txt
+
+1 directory, 33 files
+                                                                                                                                                            
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ echo "random words apple banana carrot" > testfile{1,2,3,4,5,6,7,8,9,10}
+                                                                                                                                                            
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ printf "ERROR 404, INFO not found" > testfile{2,3,4,5,6}.log            
+                                                                                                                                                            
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ rm "random words apple banana carrot" > testfile{1,2,3,4,5,6,7,8,9,10}
+rm: cannot remove 'random words apple banana carrot': No such file or directory
+                                                                                                                                                            
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ rm -rf "random words apple banana carrot" > testfile{1,2,3,4,5,6,7,8,9,10}
+                                                                                                                                                            
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ rm "random words apple banana carrot" > testfile{1,2,3,4,5,6,7,8,9,10}
+rm: cannot remove 'random words apple banana carrot': No such file or directory
+                                                                                                           
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ rm -rf"random words apple banana carrot" > testfile{1,2,3,4,5,6,7,8,9,10}
+rm: invalid option -- 'a'
+Try 'rm --help' for more information.
+                                                                                                           
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ rm rf test*                                                              
+rm: cannot remove 'rf': No such file or directory
+                                                                                                           
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ echo "random words apple banana carrot" > rust_lab/data/raw/testfile{1,2,3,4,5,6,7,8,9,10}
+                                                                                                           
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ printf "ERROR 404, INFO not found" > rust_lab/data/raw/testfile{2,3,4,5,6}.log     
+                                                                                                           
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ printf "random words to populate mixed upper/lower case files" > {Mix,mIx,miX}.txt
+                                                                                                           
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ printf "random words to populate mixed upper/lower case files" > rust_lab/data/raw/{Mix,mIx,miX}.txt
+                                                                                                           
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ rm {Mix,mIx,miX}.txt
+                                                                                                           
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ 
+
+
+
+
+✅ MISSION 4 — Bulk Move with Wildcards (took 1min)
+
+                                                                                                           
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ printf "Bulk Move with Wildcards"                                                                   
+Bulk Move with Wildcards                                                                                                           
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ mv rust_lab/data/raw/*.log rust_lab/logs 
+                                                                                                           
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ mv rust_lab/data/raw/.* rust_lab/temp 
+                                                                                                           
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ tree rust_lab/        
+rust_lab/
+├── data
+
+[Saved words]
+
+└── temp
+
+9 directories, 48 files
+                                                                                                           
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ tree rust_lab/ -a
+rust_lab/
+├── data
+│   ├── archive
+│   ├── proceses
+│   └── raw
+
+[Saved words]
+
+├── logs
+│   ├── testfile2.log
+│   ├── testfile3.log
+│   ├── testfile4.log
+│   ├── testfile5.log
+│   └── testfile6.log
+├── reports
+├── scripts
+└── temp
+    ├── .hidden1
+    ├── .hidden2
+    ├── .hidden3
+    ├── .hidden4
+    └── .hidden5
+
+9 directories, 53 files
+
+
+🟡 PHASE 2 — Filtering + Processing
+✅ MISSION 5 — Duplicate Detection Lab (took 7min)
+
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ printf "Duplicate Detection Lab" 
+Duplicate Detection Lab                                                                                                           
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ printf "duplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\n" rust_lab/data/raw/testfile1.txt
+duplicate line
+duplicate line
+[Saved words]
+duplicate line
+                                                                                                           
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ printf "duplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\n" > rust_lab/data/raw/testfile1.txt
+                                                                                                           
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ printf "duplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\n" > rust_lab/data/raw/testfile2.txt
+                                                                                                           
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ printf "duplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\n" > rust_lab/data/raw/testfile3.txt
+                                                                                                           
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ printf "duplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\n" > rust_lab/data/raw/testfile4.txt
+                                                                                                           
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ printf "duplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\nduplicate line\n" > rust_lab/data/raw/testfile5.txt 
+                                                                                                           
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ cat rust_lab/data/raw/testfile5.txt|sort|uniq -c|uniq -d >> rust_lab/reports/duplicates_report.txt
+                                                                                                           
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ 
+                                                                                                           
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ cat rust_lab/data/raw/testfile4.txt|sort|uniq -c|uniq -d >> rust_lab/reports/duplicates_report.txt
+                                                                                                           
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ cat rust_lab/data/raw/testfile3.txt|sort|uniq -c|uniq -d >> rust_lab/reports/duplicates_report.txt
+                                                                                                           
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ cat rust_lab/data/raw/testfile2.txt|sort|uniq -c|uniq -d >> rust_lab/reports/duplicates_report.txt
+                                                                                                           
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ cat rust_lab/data/raw/testfile1.txt|sort|uniq -c|uniq -d >> rust_lab/reports/duplicates_report.txt
+                                                                                                           
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ 
+
+
+✅ MISSION 6 — ERROR Extraction System (took 4min)
+
+                                                                                                           
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ printf "objective ERROR Extraction System"
+objective ERROR Extraction System                                                                                                           
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ cat rust_lab/logs/testfile2.log|grep "ERROR" >> rust_lab/reports/error_summery.txt                
+                                                                                                           
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ cat rust_lab/logs/testfile2.log|sort|grep "ERROR"|uniq -c                         
+      1 ERROR 404, INFO not found
+                                                                                                           
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ cat rust_lab/logs/testfile2.log|grep "ERROR"|wc -l  
+1
+                                                                                                           
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ 
+
+
+✅ MISSION 7 — Multi-Pipe Transformation (took 4min)
+
+                                                                                                           
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ printf "objective Multi-Pipe Transformation"
+objective Multi-Pipe Transformation                                                                                                           
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ cat rust_lab/data/raw/testfile1.txt|sed "s/[aeio]/u/g"|sort|uniq -u >> rust_lab/reports/piping_report.txt
+                                                                                                           
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ 
+
+
+✅ MISSION 8 — Case-Insensitive Analysis (took 2min)
+
+                                                                                                           
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ printf "objective Case-Insensitive Analysis"
+objective Case-Insensitive Analysis                                                                                                           
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ find ~ -iname firefox                       
+/home/tanvir/.mozilla/firefox
+/home/tanvir/.cache/mozilla/firefox
+                                                                                                           
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ 
+                                                                                                           
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ cat rust_lab/data/raw/testfile1.txt|sort|uniq -i                                                  
+duplicate line
+                                                                                                           
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ 
+
+
+
+
+🟠 PHASE 3 — Search & Discovery
+✅ MISSION 9 — Deep Find (took 6min)
+
+                                                                                                           
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ printf "objective Deep Find"                
+objective Deep Find                                                                                                           
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ find ~ -name *.txt   
+/home/tanvir/Desktop/newly_installed_apts.txt
+                                                                                                           
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ man find                             
+                                                                                                           
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ 
+
+
+✅ MISSION 10 — Locate vs Find Comparison (took 1min)
+
+                                                                                                           
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ printf "objective Locate vs Find Comparison"
+objective Locate vs Find Comparison                                                                                                           
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ which firefox
+/usr/bin/firefox
+                                                                                                           
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ whereis firefox
+firefox: /usr/bin/firefox
+                                                                                                           
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ locate firefox
+/etc/firefox-esr
+/etc/apparmor.d/firefox
+/etc/firefox-esr/firefox-esr.js
+/etc/firefox-esr/kali.js
+/etc/firefox-esr/pref
+/etc/firefox-esr/profile
+[Saved words]
+/var/lib/dpkg/info/firefox-esr.postrm
+/var/lib/dpkg/info/firefox-esr.preinst
+/var/lib/dpkg/info/firefox-esr.prerm
+                                                                                                           
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ locate firefox |grep "bin"
+/home/tanvir/.cache/mozilla/firefox/0r6p5yuy.default-esr/startupCache/scriptCache-child.bin
+/home/tanvir/.cache/mozilla/firefox/0r6p5yuy.default-esr/startupCache/scriptCache.bin
+/home/tanvir/.cache/mozilla/firefox/0r6p5yuy.default-esr/startupCache/urlCache.bin
+/home/tanvir/.mozilla/firefox/0r6p5yuy.default-esr/AlternateServices.bin
+/home/tanvir/.mozilla/firefox/0r6p5yuy.default-esr/SiteSecurityServiceState.bin
+/home/tanvir/.mozilla/firefox/0r6p5yuy.default-esr/datareporting/glean/db/data.safe.bin
+/usr/bin/firefox
+/usr/bin/firefox-esr
+/usr/lib/firefox-esr/firefox-bin
+/usr/share/icons/Flat-Remix-Blue-Dark/apps/scalable/firefox-beta-bin.svg
+/usr/share/icons/Flat-Remix-Blue-Dark/apps/scalable/firefox-bin.svg
+/usr/share/metasploit-framework/modules/payloads/singles/firefox/shell_bind_tcp.rb
+                                                                                                           
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ 
+
+
+✅ MISSION 11 — Hidden File Audit (took 9min)
+
+                                                                                                           
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ printf "objective Hidden File Audit"
+objective Hidden File Audit                                                                                                           
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ man ls                              
+                                                                                                           
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ ls -aR rust_lab|grep ".?"           
+                                                                                                           
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ ls -hR rust_lab          
+rust_lab:
+data  logs  reports  scripts  temp
+
+rust_lab/data:
+archive  proceses  raw
+
+rust_lab/data/archive:
+
+rust_lab/data/proceses:
+
+rust_lab/data/raw:
+miX.txt         testfile11.txt  testfile18.txt  testfile2.txt  testfile5      testfile7log   testfile9.txt
+mIx.txt         testfile12.txt  testfile19.txt  testfile3      testfile5log   testfile7.txt
+Mix.txt         testfile13.txt  testfile1log    testfile3log   testfile5.txt  testfile8
+testfile1       testfile14.txt  testfile1.txt   testfile3.txt  testfile6      testfile8log
+testfile10      testfile15.txt  testfile2       testfile4      testfile6log   testfile8.txt
+testfile10log   testfile16.txt  testfile20.txt  testfile4log   testfile6.txt  testfile9
+testfile10.txt  testfile17.txt  testfile2log    testfile4.txt  testfile7      testfile9log
+
+rust_lab/logs:
+testfile2.log  testfile3.log  testfile4.log  testfile5.log  testfile6.log
+
+rust_lab/reports:
+duplicates_report.txt  error_summery.txt  piping_report.txt
+
+rust_lab/scripts:
+
+rust_lab/temp:
+                                                                                                           
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ man ls
+                                                                                                           
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ ls -aR rust_lab|grep ".*"
+rust_lab:
+.
+..
+data
+logs
+reports
+scripts
+temp
+
+rust_lab/data:
+.
+..
+archive
+proceses
+raw
+
+rust_lab/data/archive:
+.
+..
+
+rust_lab/data/proceses:
+.
+..
+
+rust_lab/data/raw:
+.
+..
+miX.txt
+mIx.txt
+Mix.txt
+testfile1
+testfile10
+testfile10log
+testfile10.txt
+testfile11.txt
+testfile12.txt
+testfile13.txt
+testfile14.txt
+testfile15.txt
+testfile16.txt
+testfile17.txt
+testfile18.txt
+testfile19.txt
+testfile1log
+testfile1.txt
+testfile2
+testfile20.txt
+testfile2log
+testfile2.txt
+testfile3
+testfile3log
+testfile3.txt
+testfile4
+testfile4log
+testfile4.txt
+testfile5
+testfile5log
+testfile5.txt
+testfile6
+testfile6log
+testfile6.txt
+testfile7
+testfile7log
+testfile7.txt
+testfile8
+testfile8log
+testfile8.txt
+testfile9
+testfile9log
+testfile9.txt
+
+rust_lab/logs:
+.
+..
+testfile2.log
+testfile3.log
+testfile4.log
+testfile5.log
+testfile6.log
+
+rust_lab/reports:
+.
+..
+duplicates_report.txt
+error_summery.txt
+piping_report.txt
+
+rust_lab/scripts:
+.
+..
+
+rust_lab/temp:
+.
+..
+.hidden1
+.hidden2
+.hidden3
+.hidden4
+.hidden5
+                                                                                                           
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ 
+
+
+🔵 PHASE 4 — Permission & Control
+✅ MISSION 12 — Permission Restriction (took min)
+
+                                                                                                          
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ printf "objective Permission Restriction"
+objective Permission Restriction                                                                                                          
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ touch rust_lab/scripts/{print,ls,tree}.sh
+                                                                                                          
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ chmod 000 rust_lab/scripts/{print,ls,tree}.sh
+                                                                                                          
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ chmod a+x rust_lab/scripts/print.sh          
+                                                                                                          
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ ls -l rust_lab/scripts/         
+total 0
+---------- 1 tanvir tanvir 0 Feb 20 23:36 ls.sh
+---x--x--x 1 tanvir tanvir 0 Feb 20 23:36 print.sh
+---------- 1 tanvir tanvir 0 Feb 20 23:36 tree.sh
+                                                                                                          
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ 
+
+
+✅ MISSION 13 — Numeric Permission Drill
+
+                                                                                                          
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ printf "objective Numeric Permission Drill"
+objective Numeric Permission Drill                                                                                                          
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ chmod 755 rust_lab/scripts/print.sh               
+                                                                                                          
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ chmod 644 rust_lab/scripts/ls.sh
+                                                                                                          
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ chmod 644 rust_lab/scripts/tree.sh
+                                                                                                          
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ ls -l rust_lab/scripts/
+total 0
+-rw-r--r-- 1 tanvir tanvir 0 Feb 20 23:36 ls.sh
+-rwxr-xr-x 1 tanvir tanvir 0 Feb 20 23:36 print.sh
+-rw-r--r-- 1 tanvir tanvir 0 Feb 20 23:36 tree.sh
+                                                                                                          
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ 
+
+
+✅ MISSION 14 — Permission Audit Report
+
+
+                                                                                                          
+┌──(tanvir㉿kali)-[~]
+└─$ printf "objective Permission Audit Report"
+objective Permission Audit Report                                                                                                          
+┌──(tanvir㉿kali)-[~]
+└─$ ls -l|grep ???x                           
+                                                                                                          
+┌──(tanvir㉿kali)-[~]
+└─$ ls -l|grep "???x"                         
+                                                                                                          
+┌──(tanvir㉿kali)-[~]
+└─$ ls -l Desktop/rust_lab/scripts|grep ???"x" 
+                                                                                                          
+┌──(tanvir㉿kali)-[~]
+└─$                                           
+
+
+🔴 PHASE 5 — Process & Control
+✅ MISSION 15 — Controlled Background Process
+                                                                                                          
+┌──(tanvir㉿kali)-[~]
+└─$ printf "objective Controlled Background Process"
+objective Controlled Background Process                                                                                                          
+┌──(tanvir㉿kali)-[~]
+└─$ sleep 500                                              
+ 
+^C
+                                                                                                          
+┌──(tanvir㉿kali)-[~]
+└─$ ps aux                                          
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+root           1  0.0  0.1  24464 14712 ?        Ss   Feb20   0:01 /sbin/init splash
+[Saved Words]
+tanvir     31854  0.0  0.0   9504  4228 pts/0    R+   00:19   0:00 ps aux
+                                                                                                          
+┌──(tanvir㉿kali)-[~]
+└─$ ps aux | grep sleep  
+tanvir     32058  0.0  0.0   6544  2268 pts/0    S+   00:20   0:00 grep --color=auto sleep
+                                                                                                          
+┌──(tanvir㉿kali)-[~]
+└─$ xkill 3205
+xkill: unrecognized argument 3205
+
+usage:  xkill [-option ...]
+where options include:
+    -display displayname    X server to contact
+    -id resource            resource whose client is to be killed
+    -frame                  don't ignore window manager frames
+    -button number          specific button to be pressed to select window
+    -all                    kill all clients with top level windows
+    -version                print version and exit
+
+                                                                                                          
+┌──(tanvir㉿kali)-[~]
+└─$ xkill 32058
+xkill: unrecognized argument 32058
+
+usage:  xkill [-option ...]
+where options include:
+    -display displayname    X server to contact
+    -id resource            resource whose client is to be killed
+    -frame                  don't ignore window manager frames
+    -button number          specific button to be pressed to select window
+    -all                    kill all clients with top level windows
+    -version                print version and exit
+
+                                                                                                          
+┌──(tanvir㉿kali)-[~]
+└─$ kill 32058 
+kill: kill 32058 failed: no such process
+                                                                                                          
+┌──(tanvir㉿kali)-[~]
+└─$ wmctrl -l      
+0x01000003 -1 kali xfce4-panel
+0x00e00033 -1 kali Desktop
+0x04000007  0 kali tanvir@kali: ~
+                                                                                                          
+┌──(tanvir㉿kali)-[~]
+└─$ wmctrl   
+wmctrl 1.07
+[Saved Words]
+Copyright (C) 2003
+                                                                                                          
+┌──(tanvir㉿kali)-[~]
+└─$ 
+
+
+**[Second attempt]**
+
+                                                                                                          
+┌──(tanvir㉿kali)-[~]
+└─$ printf "objective Controlled Background Process"
+objective Controlled Background Process                                                                                                          
+┌──(tanvir㉿kali)-[~]
+└─$ ps aux | grep firefox                           
+tanvir     36263 59.6  4.2 11243908 343468 ?     Sl   00:27   0:02 /usr/lib/firefox-esr/firefox-esr
+[Saved Words]
+tanvir     36493  4.2  0.9 2429196 78228 ?       Sl   00:27   0:00 /usr/lib/firefox-esr/firefox-esr -contentproc -isForBrowser -prefsHandle 0:39576 -prefMapHandle 1:270876 -jsInitHandle 2:242716 -parentBuildID 20251106203603 -sandboxReporter 3 -chrootClient 4 -ipcHandle 5 -initialChannelId {a31283d8-86b2-4c64-820a-3cba013908a1} -parentPid 36263 -crashReporter 6 -crashHelper 7 -greomni /usr/lib/firefox-esr/omni.ja -appomni /usr/lib/firefox-esr/browser/omni.ja -appDir /usr/lib/firefox-esr/browser 8 tab
+tanvir     36564  0.0  0.0   6544  2244 pts/0    S+   00:27   0:00 grep --color=auto firefox
+                                                                                                          
+┌──(tanvir㉿kali)-[~]
+└─$ kill 36263                                      
+                                                                                                          
+┌──(tanvir㉿kali)-[~]
+└─$ ps aux | grep firefox
+tanvir     36751  0.0  0.0   6544  2312 pts/0    S+   00:27   0:00 grep --color=auto firefox
+                                                                                                          
+┌──(tanvir㉿kali)-[~]
+└─$ 
+
+
+
+✅ MISSION 16 — Multi-Instance Kill
+
+                                                                                                          
+┌──(tanvir㉿kali)-[~]
+└─$ printf "objective Multi-Instance Kill"
+objective Multi-Instance Kill                                                                                                          
+┌──(tanvir㉿kali)-[~]
+└─$ pgrep firefox-esr                     
+39251
+                                                                                                          
+┌──(tanvir㉿kali)-[~]
+└─$ killall firefox-esr
+                                                                                                          
+┌──(tanvir㉿kali)-[~]
+└─$ killall firefox-esr
+firefox-esr: no process found
+                                                                                                          
+┌──(tanvir㉿kali)-[~]
+└─$ 
+
+
+✅ MISSION 17 — htop Investigation
+
+┌──(tanvir㉿kali)-[~]
+└─$ printf "objective htop Investigation"
+objective htop Investigation                                                                                                          
+┌──(tanvir㉿kali)-[~]
+└─$ pgrep firefox-esr                    
+41723
+                                                                                                          
+┌──(tanvir㉿kali)-[~]
+└─$ htop                                 
+                                                                                                          
+┌──(tanvir㉿kali)-[~]
+└─$ pgrep firefox-esr
+                                                                                                          
+┌──(tanvir㉿kali)-[~]
+└─$ ps aux|grep firefox-esr
+tanvir     43323  0.0  0.0   6544  2300 pts/0    S+   00:36   0:00 grep --color=auto firefox-esr
+                                                                                                          
+┌──(tanvir㉿kali)-[~]
+└─$ 
+
+
+🟣 PHASE 6 — Archive & Recovery Simulation
+✅ MISSION 18 — Full Backup
+
+                                                                                                          
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ printf "objective Full Backup"       
+objective Full Backup                                                                                                          
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ cvf tar rust_lab/data rust_lab/data.tar
+Command 'cvf' not found, did you mean:
+  command 'cvs' from deb cvs
+  command 'cve' from deb python3-cvelib
+  command 'cvt' from deb xcvt
+Try: sudo apt install <deb name>
+                                                                                                          
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ cvf rust_lab/data rust_lab/data.tar 
+Command 'cvf' not found, did you mean:
+  command 'cve' from deb python3-cvelib
+  command 'cvs' from deb cvs
+  command 'cvt' from deb xcvt
+Try: sudo apt install <deb name>
+                                                                                                          
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ mkdir rust_lab/archive                                                        
+                                                                                                          
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ tar -cvf rustlab_lab/archive/data.tar rust_lab/data 
+tar: rustlab_lab/archive/data.tar: Cannot open: No such file or directory
+tar: Error is not recoverable: exiting now
+                                                                                                          
+┌──(tanvir㉿kali)-[~/Desktop]
+└─$ cd rust_lab/                                       
+                                                                                                          
+┌──(tanvir㉿kali)-[~/Desktop/rust_lab]
+└─$ tar -cvf data.tar data          
+data/
+data/archive/
+data/raw/
+[Saved words]
+data/proceses/
+                                                                                                          
+┌──(tanvir㉿kali)-[~/Desktop/rust_lab]
+└─$ mv data.tar archive/data.tar         
+                                                                                                          
+┌──(tanvir㉿kali)-[~/Desktop/rust_lab]
+└─$ ls -l archive/                            
+total 40
+-rw-rw-r-- 1 tanvir tanvir 40960 Feb 21 00:42 data.tar
+                                                                                                          
+┌──(tanvir㉿kali)-[~/Desktop/rust_lab]
+└─$ 
+
+
+✅ MISSION 19 — Integrity Verification
+
+┌──(tanvir㉿kali)-[~/Desktop/rust_lab]
+└─$ printf "objective Integrity Verification"
+objective Integrity Verification                                                                                                          
+┌──(tanvir㉿kali)-[~/Desktop/rust_lab]
+└─$ mkdir temp/restore_test/    
+                                                                                                          
+┌──(tanvir㉿kali)-[~/Desktop/rust_lab]
+└─$ mv archive/data.tar temp/restore_test/data.tar
+                                                                                                          
+┌──(tanvir㉿kali)-[~/Desktop/rust_lab]
+└─$ cd temp/restore_test 
+                                                                                                          
+┌──(tanvir㉿kali)-[~/Desktop/rust_lab/temp/restore_test]
+└─$ gzip data.tar
+                                                                                                          
+┌──(tanvir㉿kali)-[~/Desktop/rust_lab/temp/restore_test]
+└─$ tar -xvf data.tar.gz  
+data/
+[Saved words]
+data/proceses/
+                                                                                                          
+┌──(tanvir㉿kali)-[~/Desktop/rust_lab/temp/restore_test]
+└─$ ls -l|wc            
+      3      20     115
+                                                                                                          
+┌──(tanvir㉿kali)-[~/Desktop/rust_lab/temp/restore_test]
+└─$ ls -l data|wc
+      4      29     165
+                                                                                                          
+┌──(tanvir㉿kali)-[~/Desktop/rust_lab/temp/restore_test]
+└─$ ls -l ../../data/   
+
+total 12
+drwxrwxr-x 2 tanvir tanvir 4096 Feb 20 01:30 archive
+drwxrwxr-x 2 tanvir tanvir 4096 Feb 20 01:30 proceses
+drwxrwxr-x 2 tanvir tanvir 4096 Feb 20 02:31 raw
+                                                                                                          
+┌──(tanvir㉿kali)-[~/Desktop/rust_lab/temp/restore_test]
+└─$ ls -l ../../data/|wc
+
+      4      29     165
+                                                                                                          
+┌──(tanvir㉿kali)-[~/Desktop/rust_lab/temp/restore_test]
+└─$ 
+
+
+✅ MISSION 20 — Partial Recovery
+
+
+⚫ PHASE 7 — Advanced Wildcard & History Discipline
+✅ MISSION 21 — Complex Wildcard Cleanup
+
+                                                                                                          
+┌──(tanvir㉿kali)-[~/Desktop/rust_lab/data/raw]
+└─$ printf "objective Complex Wildcard Cleanup"
+objective Complex Wildcard Cleanup                                                                                                          
+┌──(tanvir㉿kali)-[~/Desktop/rust_lab/data/raw]
+└─$ ls                  
+miX.txt         testfile12.txt  testfile1log    testfile3.txt  testfile6log   testfile9
+mIx.txt         testfile13.txt  testfile1.txt   testfile4      testfile6.txt  testfile9log
+Mix.txt         testfile14.txt  testfile2       testfile4log   testfile7      testfile9.txt
+testfile1       testfile15.txt  testfile20.txt  testfile4.txt  testfile7log
+testfile10      testfile16.txt  testfile2log    testfile5      testfile7.txt
+testfile10log   testfile17.txt  testfile2.txt   testfile5log   testfile8
+testfile10.txt  testfile18.txt  testfile3       testfile5.txt  testfile8log
+testfile11.txt  testfile19.txt  testfile3log    testfile6      testfile8.txt
+                                                                                                          
+┌──(tanvir㉿kali)-[~/Desktop/rust_lab/data/raw]
+└─$ rm te*???  
+                                                                                                          
+┌──(tanvir㉿kali)-[~/Desktop/rust_lab/data/raw]
+└─$ ls
+miX.txt  mIx.txt  Mix.txt
+                                                                                                          
+┌──(tanvir㉿kali)-[~/Desktop/rust_lab/data/raw]
+└─$ 
+
+
+
+✅ MISSION 22 — History Reuse Efficiency
+
+                                                                                                          
+┌──(tanvir㉿kali)-[~/Desktop/rust_lab/data/raw]
+└─$ printf "objective History Reuse Efficiency"
+objective History Reuse Efficiency                                                                                                          
+┌──(tanvir㉿kali)-[~/Desktop/rust_lab/data/raw]
+└─$ history
+    1  ping google.com
+    [Saved words]
+  244  ls -l
+  [Saved Words]
+  342  printf "objective History Reuse Efficiency"
+                                                                                                          
+┌──(tanvir㉿kali)-[~/Desktop/rust_lab/data/raw]
+└─$ !244| grep "m"                        
+                                                                                                          
+┌──(tanvir㉿kali)-[~/Desktop/rust_lab/data/raw]
+└─$ ls -l| grep "m"
+-rw-rw-r-- 1 tanvir tanvir 53 Feb 20 02:27 miX.txt
+-rw-rw-r-- 1 tanvir tanvir 53 Feb 20 02:27 mIx.txt
+                                                                                                          
+┌──(tanvir㉿kali)-[~/Desktop/rust_lab/data/raw]
+└─$ 
+
+
+✅ MISSION 23 — Alias Creation
+
+┌──(tanvir㉿kali)-[~]
+└─$ printf "objective Alias Creation"
+objective Alias Creation                                                                                                          
+┌──(tanvir㉿kali)-[~]
+└─$ nano .bashrc   
+
+[inside .bashrc:
+# some more ls aliases
+alias ll='ls -l'
+alias la='ls -A'
+alias l='ls -CF'
+alias rdl='ls -Rl'
+alias qa='tar -cvf data.tar data']
+
+┌──(tanvir㉿kali)-[~]
+└─$ source ~/.bashrc                 
+Command 'shopt' not found, did you mean:
+ [Saved words]
+_comp_dequote__initialize:unset:5: no such hash table element: 
+/usr/share/bash-completion/bash_completion:617: parse error near `&'
+                                                                                                          
+\[\e]0;\u@\h: \w\a\]\[\033[;32m\]┌──(\[\033[1;34m\]\u㉿\h\[\033[;32m\])-[\[\033[0;1m\]\w\[\033[;32m\]]\n\[\033[;32m\]└─\[\033[1;34m\]$\[\033[0m\] source ~/.bashrc
+Command 'shopt' not found, did you mean:
+[Saved words]
+complete: command not found
+_comp_dequote__initialize:unset:5: no such hash table element: 
+/usr/share/bash-completion/bash_completion:617: parse error near `&'
+                                                                                                          
+\[\e]0;\u@\h: \w\a\]\[\033[;32m\]┌──(\[\033[1;34m\]\u㉿\h\[\033[;32m\])-[\[\033[0;1m\]\w\[\033[;32m\]]\n\[\033[;32m\]└─\[\033[1;34m\]$\[\033[0m\] ls   
+Desktop  Documents  Downloads  Music  Pictures  Public  Templates  Videos
+                                                                                                          
+\[\e]0;\u@\h: \w\a\]\[\033[;32m\]┌──(\[\033[1;34m\]\u㉿\h\[\033[;32m\])-[\[\033[0;1m\]\w\[\033[;32m\]]\n\[\033[;32m\]└─\[\033[1;34m\]$\[\033[0m\] ls -a
+.                 .config    .face.icon     Music                      Templates             .zsh_history
+..                Desktop    .gnupg         Pictures                   Videos                .zshrc
+.bash_logout      .dmrc      .ICEauthority  .profile                   .Xauthority
+.bashrc           Documents  .java          Public                     .xsession-errors
+.bashrc.original  Downloads  .local         .ssh                       .xsession-errors.old
+.cache            .face      .mozilla       .sudo_as_admin_successful  .zprofile
+                                                                                                          
+\[\e]0;\u@\h: \w\a\]\[\033[;32m\]┌──(\[\033[1;34m\]\u㉿\h\[\033[;32m\])-[\[\033[0;1m\]\w\[\033[;32m\]]\n\[\033[;32m\]└─\[\033[1;34m\]$\[\033[0m\] nano .zshrc 
+                                                                                                          
+\[\e]0;\u@\h: \w\a\]\[\033[;32m\]┌──(\[\033[1;34m\]\u㉿\h\[\033[;32m\])-[\[\033[0;1m\]\w\[\033[;32m\]]\n\[\033[;32m\]└─\[\033[1;34m\]$\[\033[0m\] source ~/.zshrc 
+
+[inside .zshrc:
+# force zsh to show the complete history
+alias history="history 0"
+alias rdl='ls -Rl'
+alias qa='tar -cvf data.tar data'
+]                                                                      
+┌──(tanvir㉿kali)-[~]
+└─$ rdl        
+.:
+total 32
+drwxr-xr-x 3 tanvir tanvir 4096 Feb 20 02:27 Desktop
+[Saved words]
+
+./Videos:
+total 0
+                                                                                                          
+┌──(tanvir㉿kali)-[~]
+└─$ cd Desktop/rust_lab/
+                                                                                                          
+┌──(tanvir㉿kali)-[~/Desktop/rust_lab]
+└─$ qa  
+data/
+data/archive/
+data/raw/
+data/raw/mIx.txt
+data/raw/Mix.txt
+data/raw/miX.txt
+data/proceses/
+
+
+
+
+🟤 FINAL PHASE — Combined Challenge
+✅ MISSION 24 — Log Forensics Mini Simulation
+
+
+
+✅ MISSION 25 — Clean Exit Protocol
+
+                                                                                                          
+┌──(tanvir㉿kali)-[~/Desktop/rust_lab]
+└─$ printf "objective Clean Exit Protocol"          
+objective Clean Exit Protocol                                                                                                          
+┌──(tanvir㉿kali)-[~/Desktop/rust_lab]
+└─$ tree                
+.
+├── archive
+[Saved words]
+├── scripts
+│   ├── ls.sh
+│   ├── print.sh
+│   └── tree.sh
+└── temp
+    └── restore_test
+        ├── data
+        │   ├── archive
+        │   ├── proceses
+        │   └── raw
+        │       ├── miX.txt
+   [Saved words]
+        │       └── testfile9.txt
+        └── data.tar.gz
+
+15 directories, 59 files
+                                                                                                          
+┌──(tanvir㉿kali)-[~/Desktop/rust_lab]
+└─$ rm temp/restore_test/data{.tar.gz,/raw/*}
+zsh: sure you want to delete all 43 files in /home/tanvir/Desktop/rust_lab/temp/restore_test/data/raw [yn]? y
+                                                                                                          
+┌──(tanvir㉿kali)-[~/Desktop/rust_lab]
+└─$ 
+                                                                                                          
+┌──(tanvir㉿kali)-[~/Desktop/rust_lab]
+└─$ tree
+.
+├── archive
+├[Saved words]
+├── scripts
+│   ├── ls.sh
+│   ├── print.sh
+│   └── tree.sh
+└── temp
+    └── restore_test
+        └── data
+            ├── archive
+            ├── proceses
+            └── raw
+
+15 directories, 15 files
+                                                                                                          
+┌──(tanvir㉿kali)-[~/Desktop/rust_lab]
+└─$ 
